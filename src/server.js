@@ -50,7 +50,7 @@ app.get('/auth/discord/callback', async (req,res) => {
   res.redirect('/');
  } catch (e) { console.error(e); res.status(500).send('Discord login failed. Please try again.'); }
 });
-app.post('/auth/logout', auth, (req,res) => req.session.destroy(() => res.json({ok:true})));
+app.post('/auth/logout', auth, csrf, (req,res) => req.session.destroy(() => res.json({ok:true})));
 app.get('/api/me', (req,res) => res.json({ user: req.session.user || null, csrf: req.session.csrf || null, language: req.session.language || process.env.DEFAULT_LANGUAGE || 'ja' }));
 app.post('/api/language', (req,res) => { const lang = req.body.language; if (!['ja','en'].includes(lang)) return res.status(400).json({error:'invalid_language'}); req.session.language = lang; res.json({ok:true}); });
 app.get('/api/guilds', async (req,res) => {
