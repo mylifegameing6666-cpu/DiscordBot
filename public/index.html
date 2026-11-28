@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DiscordBot Dashboard</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><h1>DiscordBot</h1><div><button id="lang">English</button><a id="login" href="/auth/discord">Discordでログイン</a><button id="logout" hidden>ログアウト</button></div></header>
+<main><section id="welcome"><h2 data-ja="Discordサーバーを管理" data-en="Manage your Discord servers">Discordサーバーを管理</h2><p data-ja="ログインして、メッセージの送信や予約を行えます。" data-en="Log in to send and schedule messages.">ログインして、メッセージの送信や予約を行えます。</p></section>
+<section id="app" hidden><label><span data-ja="サーバー" data-en="Server">サーバー</span><select id="guild"></select></label><label><span data-ja="チャンネル" data-en="Channel">チャンネル</span><select id="channel"></select></label>
+<label><span data-ja="メッセージ" data-en="Message">メッセージ</span><textarea id="content" maxlength="2000" placeholder="Message"></textarea></label>
+<label><span data-ja="画像・動画・PDF（任意）" data-en="Image, video or PDF (optional)">画像・動画・PDF（任意）</span><input id="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm,application/pdf"></label>
+<div class="actions"><button id="send" data-ja="今すぐ送信" data-en="Send now">今すぐ送信</button></div>
+<h2 data-ja="予約送信" data-en="Schedule a message">予約送信</h2><label><span data-ja="送信日時" data-en="Send date and time">送信日時</span><input id="runAt" type="datetime-local"></label>
+<label><span data-ja="繰り返し" data-en="Repeat">繰り返し</span><select id="recurrence"><option value="once">1回 / Once</option><option value="daily">毎日 / Daily</option><option value="weekly">毎週 / Weekly</option><option value="monthly">毎月 / Monthly</option></select></label><button id="schedule" data-ja="予約する" data-en="Schedule">予約する</button>
+<h2 data-ja="予約一覧" data-en="Scheduled messages">予約一覧</h2><div id="jobs"></div></section><p id="status" role="status"></p></main><script src="/app.js"></script></body></html>
