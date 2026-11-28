@@ -30,7 +30,7 @@ const oauthConfig = () => ['DISCORD_CLIENT_ID','DISCORD_CLIENT_SECRET','DISCORD_
 function auth(req,res,next) { if (!req.session.user) return res.status(401).json({ error: 'login_required' }); next(); }
 function csrf(req,res,next) { if (['GET','HEAD','OPTIONS'].includes(req.method)) return next(); if (!req.session.csrf || req.get('x-csrf-token') !== req.session.csrf) return res.status(403).json({error:'csrf_failed'}); next(); }
 function canManage(g) { const p = BigInt(g.permissions || '0'); return g.owner || (p & 0x20n) === 0x20n || (p & 0x8n) === 0x8n; }
-app.use('/api', auth, csrf);
+app.use('/api', (req,res,next) => { if (req.method === 'GET' && req.path === '/me') return next(); auth(req,res,()=>csrf(req,res,next)); });
 app.get('/auth/discord', (req,res) => {
  if (!oauthConfig()) return res.status(503).send('Discord OAuth is not configured. Set DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET and DISCORD_REDIRECT_URI.');
  const state = crypto.randomBytes(24).toString('hex'); req.session.oauthState = state;
